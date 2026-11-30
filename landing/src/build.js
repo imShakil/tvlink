@@ -44,6 +44,20 @@ function copyDirSync(src, dest) {
   }
 }
 
+// Escape special XML characters for RSS & Sitemap feeds
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function safeCdata(str) {
+  return String(str || '').replace(/]]>/g, ']]]]><![CDATA[>');
+}
+
 // Helper to calculate reading time
 function calculateReadingTime(text) {
   const wordsPerMinute = 200;
@@ -354,6 +368,7 @@ async function build() {
     description: "The page you are looking for could not be found.",
     canonicalPath: "/404.html",
     activeNav: "",
+    noindex: true,
     content: notFoundContent
   });
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundPage, 'utf-8');
@@ -392,8 +407,6 @@ async function build() {
 Allow: /
 
 Sitemap: ${siteConfig.siteUrl}/sitemap.xml
-Sitemap: https://dekhoprime.live/sitemap.xml
-Sitemap: https://blog.dekhoprime.live/sitemap.xml
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt.trim() + '\n', 'utf-8');
 
@@ -401,19 +414,19 @@ Sitemap: https://blog.dekhoprime.live/sitemap.xml
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${siteConfig.name}</title>
-    <link>${siteConfig.siteUrl}/article/</link>
-    <description>${siteConfig.description}</description>
+    <title>${escapeXml(siteConfig.name)}</title>
+    <link>${escapeXml(siteConfig.siteUrl)}/article/</link>
+    <description>${escapeXml(siteConfig.description)}</description>
     <language>en</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${siteConfig.siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${escapeXml(siteConfig.siteUrl)}/feed.xml" rel="self" type="application/rss+xml"/>
     ${articles.map(a => `
     <item>
-      <title><![CDATA[${a.title}]]></title>
-      <link>${siteConfig.siteUrl}${a.url}</link>
-      <guid isPermaLink="true">${siteConfig.siteUrl}${a.url}</guid>
+      <title><![CDATA[${safeCdata(a.title)}]]></title>
+      <link>${escapeXml(siteConfig.siteUrl)}${escapeXml(a.url)}</link>
+      <guid isPermaLink="true">${escapeXml(siteConfig.siteUrl)}${escapeXml(a.url)}</guid>
       <pubDate>${new Date(a.date).toUTCString()}</pubDate>
-      <description><![CDATA[${a.description}]]></description>
+      <description><![CDATA[${safeCdata(a.description)}]]></description>
     </item>`).join('')}
   </channel>
 </rss>`;

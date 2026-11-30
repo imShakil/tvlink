@@ -1,5 +1,13 @@
 import { siteConfig } from '../../site.config.js';
 
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 export function renderLayout({
   title,
   description,
@@ -8,12 +16,14 @@ export function renderLayout({
   ogType = 'website',
   schemaJson,
   activeNav = '',
+  noindex = false,
   content
 }) {
   const pageTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name} | ${siteConfig.tagline}`;
   const pageDesc = description || siteConfig.description;
   const canonicalUrl = `${siteConfig.siteUrl}${canonicalPath}`;
   const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${siteConfig.siteUrl}${ogImage}`) : `${siteConfig.siteUrl}${siteConfig.defaultOgImage}`;
+  const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
 
   const navItems = siteConfig.nav.map(item => {
     const isActive = activeNav === item.href || (item.href !== '/' && canonicalPath.startsWith(item.href));
@@ -37,33 +47,33 @@ export function renderLayout({
   <meta name="color-scheme" content="dark" />
 
   <!-- Primary SEO Tags -->
-  <title>${pageTitle}</title>
-  <meta name="description" content="${pageDesc}" />
-  <meta name="author" content="${siteConfig.author}" />
-  <meta name="robots" content="index, follow" />
-  ${siteConfig.googleSiteVerification ? `<meta name="google-site-verification" content="${siteConfig.googleSiteVerification}" />` : ''}
-  <link rel="canonical" href="${canonicalUrl}" />
+  <title>${escapeAttr(pageTitle)}</title>
+  <meta name="description" content="${escapeAttr(pageDesc)}" />
+  <meta name="author" content="${escapeAttr(siteConfig.author)}" />
+  <meta name="robots" content="${robotsContent}" />
+  ${siteConfig.googleSiteVerification ? `<meta name="google-site-verification" content="${escapeAttr(siteConfig.googleSiteVerification)}" />` : ''}
+  <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
 
   <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="${ogType}" />
-  <meta property="og:site_name" content="${siteConfig.name}" />
-  <meta property="og:title" content="${pageTitle}" />
-  <meta property="og:description" content="${pageDesc}" />
-  <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="${socialImage}" />
+  <meta property="og:type" content="${escapeAttr(ogType)}" />
+  <meta property="og:site_name" content="${escapeAttr(siteConfig.name)}" />
+  <meta property="og:title" content="${escapeAttr(pageTitle)}" />
+  <meta property="og:description" content="${escapeAttr(pageDesc)}" />
+  <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
+  <meta property="og:image" content="${escapeAttr(socialImage)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="fb:app_id" content="${siteConfig.fbAppId}" />
+  <meta property="fb:app_id" content="${escapeAttr(siteConfig.fbAppId)}" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="${siteConfig.twitterHandle}" />
-  <meta name="twitter:title" content="${pageTitle}" />
-  <meta name="twitter:description" content="${pageDesc}" />
-  <meta name="twitter:image" content="${socialImage}" />
+  <meta name="twitter:site" content="${escapeAttr(siteConfig.twitterHandle)}" />
+  <meta name="twitter:title" content="${escapeAttr(pageTitle)}" />
+  <meta name="twitter:description" content="${escapeAttr(pageDesc)}" />
+  <meta name="twitter:image" content="${escapeAttr(socialImage)}" />
 
   <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="${siteConfig.logoUrl}" />
+  <link rel="icon" type="image/webp" href="${siteConfig.logoUrl}" />
   <link rel="icon" type="image/webp" href="${siteConfig.icon192}" sizes="192x192" />
   <link rel="apple-touch-icon" href="${siteConfig.icon192}" />
   <link rel="alternate" type="application/rss+xml" title="${siteConfig.name} Blog Feed" href="/feed.xml" />

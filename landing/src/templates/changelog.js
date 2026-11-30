@@ -3,6 +3,35 @@ import { siteConfig } from '../../site.config.js';
 export function renderChangelog() {
   const pastReleases = [
     {
+      version: "v4.4.1",
+      date: "October 25, 2026",
+      status: "Stable",
+      highlights: [
+        "Mobile Browser Optimization: Refined responsive layout and playback experience on mobile web browsers.",
+        "Updated Mobile & Android TV APK builds (dekho-prime-mobile-v4.4.1.apk & dekho-prime-tv-v4.4.1.apk)."
+      ]
+    },
+    {
+      version: "v4.4.0",
+      date: "October 24, 2026",
+      status: "Stable",
+      highlights: [
+        "Live TV Remote Direct Channel Number Jumping: Multi-digit 0–9 remote input with frosted glass preview HUD and instant commit/cancel.",
+        "Search Cross-Checking & Automatic Direct BDIX Linking: O(1) FTP catalog indexing with luminous ⚡ BDIX badges across Movies, TV Shows, Asian Drama, and Anime.",
+        "Favorites, Watch History & Embed Resilience: Improved cloud-synced favorites, history tracking, and embed playback handling."
+      ]
+    },
+    {
+      version: "v4.3.0",
+      date: "October 22, 2026",
+      status: "Stable",
+      highlights: [
+        "Arena Clash Card: Reimagined live sports broadcast cards with national flags, team emblems, and clean duel layouts.",
+        "Smart Sports Alerts & Zero-Drain Settings: Granular toggles for Football, Cricket, and Major Tournaments with low-power standby.",
+        "Android TV Stream Health Telemetry & Code Activation: Real-time failover monitoring and 6-character TV activation codes."
+      ]
+    },
+    {
       version: "v4.2.0",
       date: "September 2026",
       status: "Stable",
@@ -82,7 +111,7 @@ export function renderChangelog() {
               <span>View Release on GitHub</span>
             </a>
             <a href="/downloads/" class="btn btn-primary btn-sm">
-              <span>Get v4.3.0 APKs</span>
+              <span>Get ${siteConfig.latestRelease.version} APKs</span>
             </a>
           </div>
         </div>

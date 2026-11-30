@@ -62,6 +62,14 @@ export function renderArticles({ articles = [] }) {
       <div id="noArticlesFound" style="display: none; text-align: center; padding: 3rem 0; color: var(--text-muted);">
         <p style="font-size: 1.1rem;">No matching articles found. Try another search term.</p>
       </div>
+
+      <div id="articlesLoadMoreWrap" style="display: none; text-align: center; margin-top: 2.5rem;">
+        <p id="articlesStatus" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+        <button type="button" id="loadMoreArticlesBtn" class="btn btn-secondary">
+          Load More Articles
+        </button>
+        <div id="articlesLoadSentinel" style="height: 1px; width: 100%; margin-top: 0.5rem;" aria-hidden="true"></div>
+      </div>
     </div>
   `;
 }

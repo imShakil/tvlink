@@ -32,7 +32,7 @@ export function renderHome({ articles = [] }) {
 
         <a href="/changelog/" class="hero-pill">
           <span class="hero-pill-dot"></span>
-          <span><strong>${siteConfig.latestRelease.version} Released</strong> — Arena Clash & Smart Sports Alerts</span>
+          <span><strong>${siteConfig.latestRelease.version} Released</strong> — Direct TV Channel Dialing & Instant BDIX Streaming</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </a>
 

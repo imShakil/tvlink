@@ -101,33 +101,91 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 5. Article Filter / Search (on /article/ page)
+  // 5. Article Filter / Search + Paging & Auto-Load (on /article/ page)
   const articleSearchInput = document.getElementById('articleSearchInput');
-  const articleCards = document.querySelectorAll('.article-card');
+  const articleCards = Array.from(document.querySelectorAll('#articlesGrid .article-card'));
+  const noResults = document.getElementById('noArticlesFound');
+  const loadMoreWrap = document.getElementById('articlesLoadMoreWrap');
+  const loadMoreBtn = document.getElementById('loadMoreArticlesBtn');
+  const articlesStatus = document.getElementById('articlesStatus');
+  const loadSentinel = document.getElementById('articlesLoadSentinel');
 
-  if (articleSearchInput && articleCards.length > 0) {
-    articleSearchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      let visibleCount = 0;
+  if (articleCards.length > 0) {
+    const PAGE_SIZE = 9;
+    let currentLimit = PAGE_SIZE;
+    let currentQuery = '';
 
-      articleCards.forEach((card) => {
-        const title = card.getAttribute('data-title')?.toLowerCase() || '';
-        const tags = card.getAttribute('data-tags')?.toLowerCase() || '';
-        const desc = card.getAttribute('data-desc')?.toLowerCase() || '';
+    const safeDecode = (val) => {
+      if (!val) return '';
+      try {
+        return decodeURIComponent(val).toLowerCase();
+      } catch {
+        return val.toLowerCase();
+      }
+    };
 
-        const matches = title.includes(query) || tags.includes(query) || desc.includes(query);
+    const renderArticlePage = () => {
+      const matched = [];
+      for (const card of articleCards) {
+        const title = safeDecode(card.getAttribute('data-title'));
+        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+        const desc = safeDecode(card.getAttribute('data-desc'));
+
+        const matches = !currentQuery || title.includes(currentQuery) || tags.includes(currentQuery) || desc.includes(currentQuery);
         if (matches) {
-          card.style.display = 'flex';
-          visibleCount++;
+          matched.push(card);
         } else {
           card.style.display = 'none';
         }
+      }
+
+      const shownCount = Math.min(currentLimit, matched.length);
+      matched.forEach((card, index) => {
+        card.style.display = index < currentLimit ? 'flex' : 'none';
       });
 
-      const noResults = document.getElementById('noArticlesFound');
       if (noResults) {
-        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        noResults.style.display = matched.length === 0 ? 'block' : 'none';
       }
-    });
+
+      if (loadMoreWrap) {
+        const hasMore = shownCount < matched.length;
+        loadMoreWrap.style.display = hasMore ? 'block' : 'none';
+        if (articlesStatus) {
+          articlesStatus.textContent = `Showing ${shownCount} of ${matched.length} articles`;
+        }
+      }
+    };
+
+    const loadNextPage = () => {
+      currentLimit += PAGE_SIZE;
+      renderArticlePage();
+    };
+
+    if (articleSearchInput) {
+      articleSearchInput.addEventListener('input', (e) => {
+        currentQuery = e.target.value.toLowerCase().trim();
+        currentLimit = PAGE_SIZE;
+        renderArticlePage();
+      });
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', loadNextPage);
+    }
+
+    if (loadSentinel && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            loadNextPage();
+          }
+        },
+        { rootMargin: '200px 0px' }
+      );
+      observer.observe(loadSentinel);
+    }
+
+    renderArticlePage();
   }
 });

@@ -55,35 +55,36 @@ export const siteConfig = {
   ],
 
   latestRelease: {
-    version: "v4.3.0",
-    releaseDate: "October 2026",
+    version: "v4.4.2",
+    releaseDate: "October 28, 2026",
     status: "Latest Stable Release",
     changelog: [
-      {
-        platform: "Android Mobile",
-        tag: "Mobile",
-        items: [
-          "Arena Clash Card: Reimagined live sports broadcast cards with national flags, team emblems, and clean duel layouts.",
-          "Smart Sports Alerts: High-priority notification filter for FIFA World Cup, Cricket World Cup, ICC & Continental tournaments.",
-          "Zero-Drain Notification Settings: Granular toggle controls for Football, Cricket, and Generic sports alerts with smart battery background worker standby.",
-          "Brand Alignment: Redesigned dark-crimson luxury splash screen, authentic Google sign-in button, and premium squircle branding."
-        ]
-      },
       {
         platform: "Android TV / Google TV",
         tag: "TV",
         items: [
-          "Real-Time Stream Health: Automated stream latency, buffering, and recovery telemetry reported directly for seamless failovers.",
-          "Smart Fallback Switching: Instant automatic recovery when a TV broadcast stream experiences degradation or audio dropouts.",
-          "TV Remote Optimization: Faster D-pad responsiveness and numeric channel jumping for quick channel surfing."
+          "Direct Remote Channel Dialing: Press number keys (0–9) on your TV remote to instantly jump to any live TV channel with an on-screen preview HUD.",
+          "Instant BDIX Streaming: Automatic high-speed BDIX FTP linking across movies, series, Asian dramas, and search results.",
+          "Enhanced Player UI: Streamlined playback controls with a dedicated quick-close button and smoother TV D-Pad navigation.",
+          "Multi-Server Switching: Easily switch between BDIX and web embed servers directly inside the video player HUD.",
+          "Asian Drama Hub: Improved category navigation and direct FTP streaming for Asian dramas and movies.",
+          "Community QR Codes: Convenient on-screen QR codes in TV Settings to quickly join Telegram and Facebook communities."
+        ]
+      },
+      {
+        platform: "Android Mobile",
+        tag: "Mobile",
+        items: [
+          "Package & Stability Updates: Updated mobile APK (`dekho-prime-mobile-v4.4.2.apk`) with refreshed links, configs, and category ordering.",
+          "BDIX Direct Playback: Automatic direct BDIX stream resolution and luminous BDIX badges on supported media cards."
         ]
       },
       {
         platform: "Web & Core",
         tag: "Web",
         items: [
-          "Stream Health Dashboard: Integrated Firestore stream health metrics with crowdsourced playback telemetry.",
-          "Security & Performance: Enhanced ad-block handling resilience and strict Sonarqube compliant code optimization."
+          "Mobile Browser Optimization: Improved responsive layout, player HUD, and touch ergonomics on mobile web browsers.",
+          "Live Category Ordering: Updated live TV category order and backend configuration links for faster channel discovery."
         ]
       }
     ]

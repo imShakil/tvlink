@@ -1,0 +1,62 @@
+name: Auto Generate Football Promo Blogs
+
+on:
+  schedule:
+    # Runs every Thursday at 04:00 UTC
+    - cron: '0 4 * * 4'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Number of football articles to generate in this run'
+        required: true
+        default: '5'
+        type: string
+      force:
+        description: 'Force regenerate articles even if previously published'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  generate-football-blogs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'landing/package-lock.json'
+
+      - name: Install Dependencies
+        run: |
+          cd landing
+          npm install
+
+      - name: Run Football Blog Generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          cd landing
+          LIMIT="${{ github.event.inputs.limit || '5' }}"
+          FORCE="${{ github.event.inputs.force == 'true' && '--force' || '' }}"
+          node scripts/generate-sports-blogs.js --sport=football --limit=$LIMIT $FORCE
+
+      - name: Verify Static Site Build
+        run: |
+          cd landing
+          npm run build
+
+      - name: Commit and Push New Football Articles
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(blog): auto-generate football promo articles"
+          file_pattern: "landing/content/articles/*.md landing/content/published-sports.json"
+

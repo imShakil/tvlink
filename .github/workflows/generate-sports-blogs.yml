@@ -1,20 +1,20 @@
-name: Auto Generate Sports Promo Blogs
+name: Auto Generate Cricket & Sports Promo Blogs
 
 on:
   schedule:
-    # Runs every Monday at 04:00 UTC
+    # Runs every Monday at 04:00 UTC (defaults to cricket; football has its own Thursday workflow)
     - cron: '0 4 * * 1'
   workflow_dispatch:
     inputs:
       sport:
         description: 'Sport to generate blogs for'
         required: true
-        default: 'all'
+        default: 'cricket'
         type: choice
         options:
-          - all
           - cricket
           - football
+          - all
       limit:
         description: 'Number of articles to generate in this run'
         required: true
@@ -54,7 +54,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           cd landing
-          SPORT="${{ github.event.inputs.sport || 'all' }}"
+          SPORT="${{ github.event.inputs.sport || 'cricket' }}"
           LIMIT="${{ github.event.inputs.limit || '5' }}"
           FORCE="${{ github.event.inputs.force == 'true' && '--force' || '' }}"
           node scripts/generate-sports-blogs.js --sport=$SPORT --limit=$LIMIT $FORCE
