@@ -190,5 +190,35 @@
     "sport": "cricket",
     "slug": "watch-icc-world-test-championship-final-2027-live-stream",
     "generatedAt": "2026-11-23T14:04:39.004Z"
+  },
+  "cricket:13614": {
+    "title": "Uzbekistan tour of Singapore, 2026",
+    "sport": "cricket",
+    "slug": "watch-uzbekistan-tour-of-singapore-2026-live-stream",
+    "generatedAt": "2026-11-30T14:56:21.002Z"
+  },
+  "cricket:13597": {
+    "title": "Ireland tour of Pakistan, 2027",
+    "sport": "cricket",
+    "slug": "watch-ireland-tour-of-pakistan-2027-live-stream",
+    "generatedAt": "2026-11-30T14:56:22.003Z"
+  },
+  "cricket:12837": {
+    "title": "New Zealand tour of England 2027",
+    "sport": "cricket",
+    "slug": "watch-new-zealand-tour-of-england-2027-live-stream",
+    "generatedAt": "2026-11-30T14:56:23.006Z"
+  },
+  "cricket:13289": {
+    "title": "ICC Men's Cricket World Cup 2027",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-cricket-world-cup-2027-live-stream",
+    "generatedAt": "2026-11-30T14:56:24.008Z"
+  },
+  "cricket:13461": {
+    "title": "ICC Men's T20 World Cup 2028",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-t20-world-cup-2028-live-stream",
+    "generatedAt": "2026-11-30T14:56:25.008Z"
   }
 }
