@@ -292,5 +292,35 @@
     "sport": "cricket",
     "slug": "watch-icc-men-s-champions-trophy-2029-live-stream",
     "generatedAt": "2026-12-07T14:44:38.709Z"
+  },
+  "cricket:13771": {
+    "title": "Cambodia tour of Indonesia, 2026",
+    "sport": "cricket",
+    "slug": "watch-cambodia-tour-of-indonesia-2026-live-stream",
+    "generatedAt": "2026-12-14T20:28:30.524Z"
+  },
+  "cricket:13772": {
+    "title": "England tour of Bangladesh, 2027",
+    "sport": "cricket",
+    "slug": "watch-england-tour-of-bangladesh-2027-live-stream",
+    "generatedAt": "2026-12-14T20:28:31.526Z"
+  },
+  "cricket:13481": {
+    "title": "ICC Men's T20 World Cup 2030",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-t20-world-cup-2030-live-stream",
+    "generatedAt": "2026-12-14T20:28:32.528Z"
+  },
+  "cricket:13491": {
+    "title": "ICC World Test Championship Final 2031",
+    "sport": "cricket",
+    "slug": "watch-icc-world-test-championship-final-2031-live-stream",
+    "generatedAt": "2026-12-14T20:28:33.531Z"
+  },
+  "cricket:13493": {
+    "title": "ICC Men's Cricket World Cup 2031",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-cricket-world-cup-2031-live-stream",
+    "generatedAt": "2026-12-14T20:28:34.532Z"
   }
 }
