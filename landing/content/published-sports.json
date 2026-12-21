@@ -322,5 +322,35 @@
     "sport": "cricket",
     "slug": "watch-icc-men-s-cricket-world-cup-2031-live-stream",
     "generatedAt": "2026-12-14T20:28:34.532Z"
+  },
+  "cricket:13778": {
+    "title": "Thailand T20I Tri-Series, 2026",
+    "sport": "cricket",
+    "slug": "watch-thailand-t20i-tri-series-2026-live-stream",
+    "generatedAt": "2026-12-21T11:33:02.524Z"
+  },
+  "cricket:13779": {
+    "title": "Philippines tour of Thailand, 2026",
+    "sport": "cricket",
+    "slug": "watch-philippines-tour-of-thailand-2026-live-stream",
+    "generatedAt": "2026-12-21T11:33:03.625Z"
+  },
+  "cricket:13774": {
+    "title": "South Africa tour of Sri Lanka, 2027",
+    "sport": "cricket",
+    "slug": "watch-south-africa-tour-of-sri-lanka-2027-live-stream",
+    "generatedAt": "2026-12-21T11:33:04.627Z"
+  },
+  "cricket:13503": {
+    "title": "ICC Men's T20 World Cup 2032",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-t20-world-cup-2032-live-stream",
+    "generatedAt": "2026-12-21T11:33:05.632Z"
+  },
+  "cricket:13513": {
+    "title": "ICC World Test Championship Final 2033",
+    "sport": "cricket",
+    "slug": "watch-icc-world-test-championship-final-2033-live-stream",
+    "generatedAt": "2026-12-21T11:33:06.634Z"
   }
 }
