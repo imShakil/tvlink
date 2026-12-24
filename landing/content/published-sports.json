@@ -352,5 +352,35 @@
     "sport": "cricket",
     "slug": "watch-icc-world-test-championship-final-2033-live-stream",
     "generatedAt": "2026-12-21T11:33:06.634Z"
+  },
+  "football:eng.w.1": {
+    "title": "English Women's Super League",
+    "sport": "football",
+    "slug": "watch-english-women-s-super-league-live-stream",
+    "generatedAt": "2026-12-24T10:59:39.448Z"
+  },
+  "football:uefa.wchampions": {
+    "title": "UEFA Women's Champions League",
+    "sport": "football",
+    "slug": "watch-uefa-women-s-champions-league-live-stream",
+    "generatedAt": "2026-12-24T10:59:40.450Z"
+  },
+  "football:uefa.europa.conf": {
+    "title": "UEFA Conference League",
+    "sport": "football",
+    "slug": "watch-uefa-conference-league-live-stream",
+    "generatedAt": "2026-12-24T10:59:41.452Z"
+  },
+  "football:eng.league_cup": {
+    "title": "English Carabao Cup",
+    "sport": "football",
+    "slug": "watch-english-carabao-cup-live-stream",
+    "generatedAt": "2026-12-24T10:59:42.454Z"
+  },
+  "football:ger.1": {
+    "title": "German Bundesliga",
+    "sport": "football",
+    "slug": "watch-german-bundesliga-live-stream",
+    "generatedAt": "2026-12-24T10:59:43.455Z"
   }
 }
