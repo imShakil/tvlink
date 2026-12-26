@@ -1,0 +1,30 @@
+{
+  "segmentCount": 5,
+  "totalDuration": 25,
+  "segmentDuration": 5,
+  "prefix": "seg_",
+  "ext": ".ts",
+  "segments": [
+    {
+      "filename": "seg_000.ts",
+      "duration": 5
+    },
+    {
+      "filename": "seg_001.ts",
+      "duration": 5
+    },
+    {
+      "filename": "seg_002.ts",
+      "duration": 5
+    },
+    {
+      "filename": "seg_003.ts",
+      "duration": 5
+    },
+    {
+      "filename": "seg_004.ts",
+      "duration": 5
+    }
+  ],
+  "generatedAt": "2026-12-26T11:50:54.713Z"
+}

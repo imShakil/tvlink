@@ -1,7 +1,7 @@
 {
-  "segmentCount": 5,
-  "totalDuration": 30.156,
-  "segmentDuration": 6.031,
+  "segmentCount": 17,
+  "totalDuration": 100.154,
+  "segmentDuration": 5.8914,
   "prefix": "seg_",
   "ext": ".ts",
   "segments": [
@@ -24,7 +24,56 @@
     {
       "filename": "seg_004.ts",
       "duration": 6.006
+    },
+    {
+      "filename": "seg_005.ts",
+      "duration": 5.867,
+      "discontinuity": true
+    },
+    {
+      "filename": "seg_006.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_007.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_008.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_009.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_010.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_011.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_012.ts",
+      "duration": 5.867
+    },
+    {
+      "filename": "seg_013.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_014.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_015.ts",
+      "duration": 5.833
+    },
+    {
+      "filename": "seg_016.ts",
+      "duration": 5.767
     }
   ],
-  "generatedAt": "2026-09-04T10:54:25.849Z"
+  "generatedAt": "2026-12-26T11:51:53.382Z"
 }
