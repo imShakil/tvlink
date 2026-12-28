@@ -382,5 +382,35 @@
     "sport": "football",
     "slug": "watch-german-bundesliga-live-stream",
     "generatedAt": "2026-12-24T10:59:43.455Z"
+  },
+  "cricket:13780": {
+    "title": "Uzbekistan tour of Thailand, 2026",
+    "sport": "cricket",
+    "slug": "watch-uzbekistan-tour-of-thailand-2026-live-stream",
+    "generatedAt": "2026-12-28T12:50:03.607Z"
+  },
+  "cricket:13523": {
+    "title": "ICC Men's Champions Trophy 2033",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-champions-trophy-2033-live-stream",
+    "generatedAt": "2026-12-28T12:50:04.610Z"
+  },
+  "cricket:13531": {
+    "title": "ICC Men's T20 World Cup 2034",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-t20-world-cup-2034-live-stream",
+    "generatedAt": "2026-12-28T12:50:05.612Z"
+  },
+  "cricket:13541": {
+    "title": "ICC World Test Championship Final 2035",
+    "sport": "cricket",
+    "slug": "watch-icc-world-test-championship-final-2035-live-stream",
+    "generatedAt": "2026-12-28T12:50:06.614Z"
+  },
+  "cricket:13543": {
+    "title": "ICC Men's Cricket World Cup 2035",
+    "sport": "cricket",
+    "slug": "watch-icc-men-s-cricket-world-cup-2035-live-stream",
+    "generatedAt": "2026-12-28T12:50:07.615Z"
   }
 }
